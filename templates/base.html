@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Calculator Suite{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sample.css') }}" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="top-nav">
+        <a href="{{ url_for('index') }}" class="brand">Math Studio</a>
+        <div class="nav-links">
+          <a href="{{ url_for('index') }}">Arithmetic</a>
+          <a href="{{ url_for('area') }}">Area</a>
+          <a href="{{ url_for('quadratic') }}">Quadratic</a>
+        </div>
+      </nav>
+
+      <main class="card">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

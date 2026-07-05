@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Quadratic Solver{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Algebra</p>
+      <h1>Quadratic Solver</h1>
+      <p class="intro">Solve equations of the form $ax^2 + bx + c = 0$ with real roots.</p>
+    </div>
+  </div>
+
+  <form method="POST" class="calculator-form">
+    <div class="field-row">
+      <label for="a">Coefficient a</label>
+      <input type="number" step="any" id="a" name="a" placeholder="a" required>
+    </div>
+    <div class="field-row">
+      <label for="b">Coefficient b</label>
+      <input type="number" step="any" id="b" name="b" placeholder="b" required>
+    </div>
+    <div class="field-row">
+      <label for="c">Coefficient c</label>
+      <input type="number" step="any" id="c" name="c" placeholder="c" required>
+    </div>
+    <button type="submit">Solve equation</button>
+  </form>
+
+  {% if message %}
+    <div class="result-box warning">
+      <h2>Notice</h2>
+      <p>{{ message }}</p>
+    </div>
+  {% elif result is not none %}
+    <div class="result-box">
+      <h2>Solutions</h2>
+      <p>x₁ = {{ result[0] }}</p>
+      <p>x₂ = {{ result[1] }}</p>
+    </div>
+  {% else %}
+    <div class="result-box neutral">
+      <h2>Tip</h2>
+      <p>No real solutions were found for this equation.</p>
+    </div>
+  {% endif %}
+{% endblock %}

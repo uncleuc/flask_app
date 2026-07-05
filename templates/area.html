@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Area Calculator{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Geometry</p>
+      <h1>Area Calculator</h1>
+      <p class="intro">Choose a shape and calculate its area in seconds.</p>
+    </div>
+  </div>
+
+  <form method="POST" class="calculator-form">
+    <div class="field-row">
+      <label for="shape">Shape</label>
+      <select id="shape" name="shape" onchange="toggleInputs(this.value)">
+        <option value="rectangle">Rectangle</option>
+        <option value="square">Square</option>
+        <option value="triangle">Triangle</option>
+        <option value="circle">Circle</option>
+      </select>
+    </div>
+
+    <div id="rectangle-fields" class="input-group">
+      <div class="field-row">
+        <label for="length">Length</label>
+        <input type="number" step="any" id="length" name="length" placeholder="Length">
+      </div>
+      <div class="field-row">
+        <label for="width">Width</label>
+        <input type="number" step="any" id="width" name="width" placeholder="Width">
+      </div>
+    </div>
+
+    <div id="square-fields" class="input-group hidden">
+      <div class="field-row">
+        <label for="side">Side</label>
+        <input type="number" step="any" id="side" name="side" placeholder="Side length">
+      </div>
+    </div>
+
+    <div id="triangle-fields" class="input-group hidden">
+      <div class="field-row">
+        <label for="base">Base</label>
+        <input type="number" step="any" id="base" name="base" placeholder="Base">
+      </div>
+      <div class="field-row">
+        <label for="height">Height</label>
+        <input type="number" step="any" id="height" name="height" placeholder="Height">
+      </div>
+    </div>
+
+    <div id="circle-fields" class="input-group hidden">
+      <div class="field-row">
+        <label for="radius">Radius</label>
+        <input type="number" step="any" id="radius" name="radius" placeholder="Radius">
+      </div>
+    </div>
+
+    <button type="submit">Calculate area</button>
+  </form>
+
+  {% if result is not none %}
+    <div class="result-box">
+      <h2>Result</h2>
+      <p>{{ shape|replace('_', ' ')|title }} area: {{ result }}</p>
+    </div>
+  {% endif %}
+
+  <script>
+    function toggleInputs(value) {
+      const groups = ['rectangle-fields','square-fields','triangle-fields','circle-fields'];
+      groups.forEach((id) => {
+        document.getElementById(id).classList.toggle('hidden', id !== value + '-fields');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => toggleInputs(document.getElementById('shape').value));
+  </script>
+{% endblock %}
